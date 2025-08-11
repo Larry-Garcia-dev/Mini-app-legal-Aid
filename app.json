@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/home/home",
+    "pages/planes/planes"
+  ],
+  "window": {
+    "defaultTitle": "Legal Aid",
+    "backgroundColor": "#7C3AED",
+    "titleBarColor": "#7C3AED"
+  }
+}

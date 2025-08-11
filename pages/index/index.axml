@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- Animated Background Layers -->
+  <view class="animated-bg">
+    <!-- Light purple circle expands first -->
+    <view class="expanding-circle light-circle"></view>
+    <!-- Dark purple circle expands second, on top -->
+    <view class="expanding-circle dark-circle"></view>
+    <!-- White curved bottom -->
+    <view class="bg-layer bg-white-curve"></view>
+  </view>
+
+  <!-- Logo Card -->
+  <view class="logo-card">
+    <image 
+      class="logo-image" 
+      src="/assets/logo.png" 
+      mode="aspectFit"
+      onError="onImageError"
+      onLoad="onImageLoad"
+    />
+  </view>
+
+  <!-- Main Content -->
+  <view class="content">
+    <text class="main-title">Transforma tu Acceso a la Justicia con {Legal Aid}</text>
+    
+    <text class="description">
+      La justicia ya no es un lujo. Somos la primera plataforma jurídica de Colombia que te acompaña 24/7. 
+      Accede a abogados reales, defiende tus derechos y vive con la tranquilidad de estar protegido, todo desde 
+      una suscripción inteligente.
+    </text>
+  </view>
+
+  <!-- Decorative Elements -->
+  <view class="wave-container">
+    <view class="wave wave-1"></view>
+    <view class="wave wave-2"></view>
+  </view>
+
+  <!-- CTA Button -->
+  <view class="cta-container">
+    <button class="cta-button" onTap="onStartTap">Comenzemos</button>
+  </view>
+</view>

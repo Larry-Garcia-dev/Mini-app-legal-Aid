@@ -1,0 +1,121 @@
+<view class="container">
+  <!-- Paso 1: Conozcámonos un poco más -->
+  <view class="form-step" a:if="{{currentStep === 1}}">
+    <text class="step-title">Conozcámonos un poco más</text>
+    <text class="step-description">Estos datos nos ayudan a protegerte y personalizar nuestros servicios.</text>
+
+    <view class="form-item">
+      <text>Tipo de documento</text>
+      <picker onChange="onTipoDocumentoChange" range="{{tipoDocumentoOptions}}" range-key="label">
+        <view class="picker">{{formData.tipoDocumento || 'Tipo de documento'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>Número de teléfono</text>
+      <input class="input" type="number" value="{{formData.numeroTelefono}}" placeholder="Número de teléfono" onInput="onInputChange" data-field="numeroTelefono" />
+    </view>
+
+    <view class="form-item">
+      <text>Número de documento</text>
+      <input class="input" value="{{formData.numeroDocumento}}" placeholder="Número de documento" onInput="onInputChange" data-field="numeroDocumento" />
+    </view>
+
+    <view class="form-item">
+      <text>Género</text>
+      <picker onChange="onGeneroChange" range="{{generoOptions}}" range-key="label">
+        <view class="picker">{{formData.genero || 'Selecciona tu género'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>Fecha de nacimiento</text>
+      <input class="input" placeholder="DD/MM/AAAA" value="{{formData.fechaNacimiento}}" onInput="onInputChange" data-field="fechaNacimiento" />
+    </view>
+  </view>
+
+  <!-- Paso 2: Ubicación -->
+  <view class="form-step" a:if="{{currentStep === 2}}">
+    <text class="step-title">¿Dónde te encuentras ubicado?</text>
+
+    <view class="form-item">
+      <text>Departamento</text>
+      <picker onChange="onDepartmentChange" range="{{departamentoOptions}}" range-key="label">
+        <view class="picker">{{formData.departamento || 'Selecciona un departamento'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>Ciudad</text>
+      <picker onChange="onCityChange" range="{{cityListForPicker}}">
+        <view class="picker">{{formData.ciudad || 'Selecciona una ciudad'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text>Dirección</text>
+      <input class="input" placeholder="Calle 123 #43-67" value="{{formData.direccion}}" onInput="onInputChange" data-field="direccion" />
+    </view>
+  </view>
+
+  <!-- Paso 3: Ocupación -->
+  <view class="form-step" a:if="{{currentStep === 3}}">
+    <text class="step-title">Cuéntanos a qué te dedicas</text>
+    <radio-group onChange="onRadioChange" data-field="ocupacion" class="radio-group">
+      <label class="radio-label" a:for="{{ocupacionOptions}}" a:for-item="item" a:key="value">
+        <radio value="{{item.value}}" checked="{{formData.ocupacion === item.value}}" />
+        {{item.label}}
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- Paso 4: ¿Cómo te enteraste? -->
+  <view class="form-step" a:if="{{currentStep === 4}}">
+    <text class="step-title">¿Cómo te enteraste de nosotros?</text>
+    <radio-group onChange="onRadioChange" data-field="comoEnteraste" class="radio-group">
+      <label class="radio-label" a:for="{{comoEnterasteOptions}}" a:for-item="item" a:key="value">
+        <radio value="{{item.value}}" checked="{{formData.comoEnteraste === item.value}}" />
+        {{item.label}}
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- Paso 5: Apoyo + Términos -->
+  <view class="form-step" a:if="{{currentStep === 5}}">
+    <text class="step-title">¿Recibiste apoyo de alguien de nuestro equipo?</text>
+    <radio-group onChange="onRadioChange" data-field="apoyoEquipo" class="radio-group">
+      <label class="radio-label">
+        <radio value="Si" checked="{{formData.apoyoEquipo === 'Si'}}" /> Sí
+      </label>
+      <label class="radio-label">
+        <radio value="No" checked="{{formData.apoyoEquipo === 'No'}}" /> No
+      </label>
+    </radio-group>
+
+    <view class="terms-checkbox">
+      <checkbox-group onChange="onTermsCheckboxChange">
+        <checkbox value="acepto" checked="{{formData.aceptoTerminos}}" />
+        Acepto los <text class="link">términos y condiciones</text> y <text class="link">tratamiento de mis datos</text>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <!-- Navegación -->
+  <view class="form-navigation">
+    <button class="prev-button" onTap="previousStep" a:if="{{currentStep > 1}}">Anterior</button>
+    <button class="next-button" onTap="nextStep">
+      {{currentStep === progressBarSteps.length ? 'Ver Planes' : 'Continuar'}}
+    </button>
+  </view>
+
+  <!-- Barra de progreso abajo -->
+  <view class="progress-bar">
+    <block a:for="{{progressBarSteps}}">
+      <view class="progress-step {{item.completed ? 'completed' : ''}} {{item.id === currentStep ? 'current' : ''}}">
+        <view a:if="{{item.completed}}" class="progress-icon">✓</view>
+        <view a:else class="progress-dot"></view>
+      </view>
+      <view a:if="{{!item.isLast}}" class="progress-line {{item.completed ? 'completed' : ''}}"></view>
+    </block>
+  </view>
+</view>

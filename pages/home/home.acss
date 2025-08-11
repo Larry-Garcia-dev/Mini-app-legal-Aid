@@ -1,0 +1,208 @@
+/* blank/pages/home/home.acss */
+.container {
+  padding: 20px;
+  background-color: #f8f8f8; /* Un fondo claro para empezar */
+  min-height: 100vh; /* Para que ocupe toda la altura */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Empuja el contenido y los botones a los extremos */
+  box-sizing: border-box; /* Asegura que el padding no cause desbordamiento */
+}
+
+.step-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+.step-description {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Estilos de la barra de progreso */
+.progress-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px; /* Espacio debajo de la barra */
+}
+
+.progress-step {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 28px; /* Tamaño del círculo/check */
+  height: 28px;
+  border-radius: 50%;
+  background-color: #ccc; /* Color de los puntos no completados */
+  border: 2px solid #ccc; /* Borde para los puntos */
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  flex-shrink: 0; /* Evita que los pasos se achiquen */
+}
+
+.progress-step.completed {
+  background-color: #6a0dad; /* Color de fondo para pasos completados (morado) */
+  border-color: #6a0dad;
+}
+
+.progress-step.current {
+  border-color: #6a0dad; /* Borde del paso actual */
+  background-color: #fff; /* Fondo blanco para el paso actual */
+}
+
+.progress-step.current .progress-dot {
+  background-color: #6a0dad; /* Punto morado para el paso actual */
+}
+
+.progress-dot {
+  width: 14px; /* Tamaño del punto interior */
+  height: 14px;
+  border-radius: 50%;
+  background-color: #fff; /* Punto blanco dentro del círculo */
+}
+
+.progress-icon {
+  font-size: 16px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.progress-line {
+  flex-grow: 1; /* Permite que la línea ocupe el espacio entre los puntos */
+  height: 2px;
+  background-color: #ccc; /* Línea no completada */
+  margin: 0 5px; /* Espacio entre puntos y línea */
+  transition: background-color 0.3s ease;
+}
+
+.progress-line.completed {
+  background-color: #6a0dad; /* Línea completada (morado) */
+}
+
+/* Estilos de los formularios */
+.form-step {
+  background-color: #fff;
+  padding: 30px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px; /* Espacio entre el formulario y los botones de navegación */
+  flex-grow: 1; /* Permite que el formulario ocupe el espacio disponible */
+}
+
+.form-item {
+  margin-bottom: 20px;
+}
+
+.form-item text {
+  font-size: 15px;
+  color: #333;
+  margin-bottom: 8px;
+  display: block; /* Para que ocupe su propia línea */
+}
+
+.input, .picker {
+  width: 100%;
+  height: 48px; /* Aumentado ligeramente para mejor tacto */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0 15px;
+  font-size: 16px;
+  color: #333;
+  box-sizing: border-box; /* Incluir padding en el ancho */
+  display: flex;
+  align-items: center; /* Centrar verticalmente el texto */
+  background-color: #fefefe;
+  -webkit-appearance: none; /* Eliminar estilos por defecto en iOS */
+}
+
+.input::placeholder {
+  color: #bbb;
+}
+
+/* Estilos para Radio Groups */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Puedes necesitar estilos específicos para el radio button si los predeterminados no te gustan */
+radio {
+  margin-right: 10px;
+  transform: scale(0.9); /* Ajustar el tamaño del radio button */
+}
+
+/* Estilos para Checkbox (Términos y Condiciones) */
+.terms-checkbox {
+  margin-top: 25px;
+  display: flex;
+  align-items: flex-start; /* Alinea el checkbox con el inicio del texto */
+  font-size: 14px;
+  color: #666;
+}
+
+.terms-checkbox checkbox {
+  margin-right: 10px;
+  transform: scale(0.9);
+}
+
+.terms-checkbox .link {
+  color: #6a0dad; /* Color morado para los enlaces */
+  text-decoration: underline;
+  margin-left: 5px; /* Espacio después de "y" antes de "tratamiento" */
+}
+
+
+/* Navegación (botones Anterior/Continuar) */
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto; /* Empuja los botones hacia la parte inferior del contenedor flex */
+  padding-bottom: 20px; /* Espacio inferior del contenedor */
+}
+
+.prev-button {
+  background-color: transparent;
+  color: #6a0dad; /* Morado para el texto */
+  border: none;
+  font-size: 16px;
+  padding: 10px 20px;
+  border-radius: 25px;
+  flex: 1; /* Ocupa espacio disponible */
+  margin-right: 10px;
+  box-sizing: border-box;
+}
+
+.next-button {
+  background-color: #6a0dad; /* Morado */
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  flex: 1; /* Ocupa espacio disponible */
+  margin-left: 10px;
+  box-sizing: border-box;
+}
+
+/* Si "Anterior" no está visible, el botón "Continuar" ocupará todo el ancho */
+.form-navigation button:only-child {
+  width: 100%;
+  margin: 0 auto; /* Centrar si está solo */
+}
